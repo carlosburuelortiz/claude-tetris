@@ -40,6 +40,7 @@ jobs:
                - Si el evento es "edited": quita con --remove-label los labels que ya no apliquen y que pusiste tú antes; no toques labels puestos por humanos.
             4. Publica UN solo comentario de diagnóstico, en español, con:
                `gh issue comment ${{ github.event.issue.number }} --edit-last --create-if-none --body "..."`
+               El cuerpo debe estar en formato Markdown compatible con GitHub (GFM): encabezados, **negritas**, listas con `-`, `código` en línea y bloques de código con ```lenguaje. Referencia archivos como `archivo:línea`. No uses HTML salvo el comentario inicial.
                El cuerpo debe empezar con `<!-- claude-triage -->` y tener estas secciones:
                - **Resumen**: qué reporta el issue en 1-2 líneas.
                - **Clasificación**: labels asignados y por qué.
