@@ -1,0 +1,51 @@
+name: Issue Triage
+
+on:
+  issues:
+    types: [opened, edited]
+
+concurrency:
+  group: issue-triage-${{ github.event.issue.number }}
+  cancel-in-progress: true
+
+jobs:
+  triage:
+    if: github.event.sender.type != 'Bot'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+      id-token: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Triage issue with Claude
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          claude_args: '--allowedTools "Bash(gh issue view:*),Bash(gh issue edit:*),Bash(gh issue comment:*),Bash(gh label list:*),Read,Grep,Glob"'
+          prompt: |
+            Eres el triager de issues de este repositorio (Tetris en JavaScript vanilla, ver CLAUDE.md).
+            Repo: ${{ github.repository }}. Issue: #${{ github.event.issue.number }}. Evento: ${{ github.event.action }}.
+
+            Pasos:
+            1. Lee el issue con `gh issue view ${{ github.event.issue.number }} --json title,body,labels` y los labels disponibles con `gh label list`.
+            2. Explora el código relevante (game.js, index.html, style.css) para diagnosticar. No modifiques ningún archivo.
+            3. Asigna labels con `gh issue edit ${{ github.event.issue.number }} --add-label "..."`.
+               - Usa SOLO labels que ya existen. No crees labels nuevos.
+               - Tipo principal: bug, enhancement, documentation, question o accessibility. Usa duplicate/invalid solo si es claro.
+               - Si el evento es "edited": quita con --remove-label los labels que ya no apliquen y que pusiste tú antes; no toques labels puestos por humanos.
+            4. Publica UN solo comentario de diagnóstico, en español, con:
+               `gh issue comment ${{ github.event.issue.number }} --edit-last --create-if-none --body "..."`
+               El cuerpo debe empezar con `<!-- claude-triage -->` y tener estas secciones:
+               - **Resumen**: qué reporta el issue en 1-2 líneas.
+               - **Clasificación**: labels asignados y por qué.
+               - **Diagnóstico**: causa probable, con archivos/funciones y `archivo:línea`.
+               - **Propuesta de solución**: pasos concretos para implementarla.
+               - **Información faltante**: preguntas si el issue es ambiguo.
+               - **Complejidad estimada**: baja/media/alta.
+               Si falta información, dilo y pídela; no inventes causas.
+            5. No edites el título ni el cuerpo del issue, ni el código.
