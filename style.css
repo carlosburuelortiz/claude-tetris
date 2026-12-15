@@ -276,8 +276,8 @@ kbd {
 }
 
 [data-skin="pastel"] {
-  --board-bg: #fbf7ff;
-  --grid: #ece4f5;
+  --board-bg: #e9e3f3;
+  --grid: #d9d0e8;
 }
 
 [data-theme="light"][data-skin="neon"] {

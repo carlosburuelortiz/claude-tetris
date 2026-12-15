@@ -233,6 +233,9 @@ function drawPastel(context, x, y, colorIndex, size, alpha) {
   context.fillStyle = skinColors[colorIndex];
   roundRectPath(context, px, py, s, s, size * 0.3);
   context.fill();
+  context.strokeStyle = 'rgba(80, 60, 110, 0.35)';
+  context.lineWidth = 1;
+  context.stroke();
   // brillo suave
   context.fillStyle = 'rgba(255, 255, 255, 0.35)';
   roundRectPath(context, px + 3, py + 3, s - 6, s * 0.28, size * 0.12);
@@ -404,7 +407,7 @@ function init() {
 }
 
 document.addEventListener('keydown', e => {
-  if (e.target === skinSelect) skinSelect.blur(); // el select no debe capturar teclas de juego
+  if (e.target === skinSelect && (e.code === 'Space' || e.code === 'KeyX' || e.code === 'KeyP')) skinSelect.blur(); // el select no captura teclas de juego
   if (e.code === 'KeyP') { togglePause(); return; }
   if (paused || gameOver) return;
   switch (e.code) {
