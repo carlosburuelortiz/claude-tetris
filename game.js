@@ -279,7 +279,8 @@ function loop(ts) {
     }
   }
   draw();
-  animId = requestAnimationFrame(loop);
+  // endGame() cancela el frame; no reprogramar si el juego terminó dentro de este tick
+  if (!gameOver) animId = requestAnimationFrame(loop);
 }
 
 function init() {
