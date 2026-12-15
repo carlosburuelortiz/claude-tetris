@@ -21,10 +21,10 @@ Three files, all logic in `game.js` (~300 lines, `'use strict'`, global script, 
   - State is module-level `let` vars (`board, current, next, score, lines, level, paused, gameOver, ...`), reset by `init()`.
   - Loop: `requestAnimationFrame` `loop(ts)` accumulates `dropAccum`; drops one row when `>= dropInterval`, else `lockPiece()` → `merge` / `clearLines` / `spawn`. `spawn()` collision triggers `endGame()`.
   - Rotation: `rotateCW` (transpose + reverse), `tryRotate` wall-kick tries ±1, ±2 columns.
-  - Scoring: `LINE_SCORES` × level; hard drop +2/cell, soft drop +1/row. Level up every 10 lines; `dropInterval = max(100, 1000 − (level−1)×90)`.
+  - Scoring: `LINE_SCORES` × level; hard drop +2/cell, soft drop +1/row. Level = `startLevel` (1–10, localStorage `tetris-start-level`, pause menu) + lines/10; `dropIntervalFor(level) = max(100, 1000 − (level−1)×90)`.
   - Ghost piece via `ghostY()`, drawn with alpha 0.2.
 
 ## Gotchas
 
 - Changing `COLS`, `ROWS`, or `BLOCK` requires updating the `width`/`height` attributes of `<canvas id="board">` in `index.html` (`COLS×BLOCK` by `ROWS×BLOCK`).
-- Controls: ←/→ move, ↑/X rotate, ↓ soft drop, Space hard drop, P pause.
+- Controls: ←/→ move, ↑/X rotate, ↓ soft drop, Space hard drop, P/Esc pause (menu IDs `resume-btn`, `controls-btn`, `controls-list`, `start-level`; inputs blocked while open).
