@@ -14,6 +14,7 @@ const COLORS = [
   '#90caf9', // J - pale blue
   '#ffb74d', // L - orange
   '#f06292', // Nut - pink
+  '#a1887f', // Dot - brown
 ];
 
 const PIECES = [
@@ -26,6 +27,7 @@ const PIECES = [
   [[6,0,0],[6,6,6],[0,0,0]],                  // J
   [[0,0,7],[7,7,7],[0,0,0]],                  // L
   [[8,8,8],[8,0,8],[8,8,8]],                  // Nut (3x3 ring, empty center)
+  [[9]],                                       // Dot (1x1)
 ];
 
 const LINE_SCORES = [0, 100, 300, 500, 800];

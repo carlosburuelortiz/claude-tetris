@@ -17,7 +17,7 @@ Three files, all logic in `game.js` (~300 lines, `'use strict'`, global script, 
 - `index.html`: `<canvas id="board">` (300×600), `<canvas id="next-canvas">` preview, HUD elements (`score`, `lines`, `level`), overlay (`overlay`, `overlay-title`, `overlay-score`, `restart-btn`) for pause/game over. `game.js` grabs these by ID at load; renaming an ID breaks it.
 - `style.css`: dark/retro theme.
 - `game.js`:
-  - Board = `ROWS × COLS` matrix; `0` empty, `1–8` = index into `COLORS`/`PIECES` (index 0 is `null` in both).
+  - Board = `ROWS × COLS` matrix; `0` empty, `1–9` = index into `COLORS`/`PIECES` (index 0 is `null` in both).
   - State is module-level `let` vars (`board, current, next, score, lines, level, paused, gameOver, ...`), reset by `init()`.
   - Loop: `requestAnimationFrame` `loop(ts)` accumulates `dropAccum`; drops one row when `>= dropInterval`, else `lockPiece()` → `merge` / `clearLines` / `spawn`. `spawn()` collision triggers `endGame()`.
   - Rotation: `rotateCW` (transpose + reverse), `tryRotate` wall-kick tries ±1, ±2 columns.
